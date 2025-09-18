@@ -6,6 +6,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-route::resources('doctors', DoctorsController::class)->only(['index'])
-route::resources('patients', PatientsController::class)->only(['index'])
-route::resources('appointmens', AppointmentsController::class)->only(['index'])
+route::resources('Orders', OrdersController::class)->only(['index']);
+route::resources('Categories', CategoriesController::class)->only(['index']);
+route::resources('Products', ProductsController::class)->only(['index']);

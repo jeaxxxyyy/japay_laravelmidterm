@@ -11,14 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('appointments', function (Blueprint $table) {
+        Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->string('patient_id');
-            $table->string('doctor_id');
-            $table->string('appointment_date');
+            $table->string('order_date');
+            $table->string('quantity');
+            $table->string('products_id');
 
-            $table->foreign('doctors_id')->references('id')->on('doctors')->onDelete('cascade');
-
+            $table->foreign('products_id')->references('id')->on('products')->onDelete('cascade');
            
         });
     }
@@ -28,7 +27,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        schema::dropIfExists('appointments');
+        schema::dropIfExists('orders');
 
     }
 };

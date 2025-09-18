@@ -11,10 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('doctors', function (Blueprint $table) {
+        Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('specialization');
+            $table->string('product_name');
+            $table->string('price');
+            $table->string('categories_id');
+
+            $table->foreign('categories_id')->references('id')->on('categories')->onDelete('cascade');
+
            
         });
     }
@@ -24,7 +28,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        schema::dropIfExists('doctors');
+        schema::dropIfExists('products');
 
     }
 };

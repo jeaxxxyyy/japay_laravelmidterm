@@ -6,7 +6,8 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Patients</h1>
-    <p>This is the patients</p>
+    <h1>Products</h1>
+
+    <p>hello this is the products</p>
 </body>
 </html>
